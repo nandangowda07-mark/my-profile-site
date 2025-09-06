@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Profile</title>
+  <meta name="description" content="Personal profile website with QR code to share." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #11162a;
+      --muted: #8a93a5;
+      --text: #e8ecf3;
+      --accent: #5ee0a1;
+      --accent-2: #7cc8ff;
+      --ring: rgba(124, 200, 255, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 1200px at 10% -10%, #142042, transparent 60%),
+                  radial-gradient(1000px 800px at 110% 0%, #11283f, transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 28px 18px 80px; }
+    header.hero { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: center; }
+    .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-2); box-shadow: 0 8px 30px rgba(124,200,255,.25); }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 6px; }
+    .subtitle { color: var(--muted); margin-top: 0; font-weight: 500; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: linear-gradient(90deg, rgba(94,224,161,.12), rgba(124,200,255,.12)); border: 1px solid rgba(124,200,255,.25); backdrop-filter: blur(2px); font-size: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+    .btn { display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; background: linear-gradient(180deg, #1a2341, #131a31); border: 1px solid #2a3357; border-radius: 12px; color: var(--text); text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.05); transition: transform .06s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 26px; }
+    .card { grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border: 1px solid #1f2646; border-radius: 18px; padding: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+    .card h2 { margin: 0 0 12px; font-size: 20px; }
+    .list { padding-left: 18px; margin: 6px 0 0; color: #cfd6e6; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .project { border: 1px solid #24305d; border-radius: 14px; padding: 16px; background: #0f1530; }
+    .project h3 { margin: 0 0 6px; font-size: 16px; }
+    .muted { color: var(--muted); }
+    .qr-wrap { display: grid; gap: 12px; grid-template-columns: 260px 1fr; align-items: start; }
+    .qr-box { display: grid; place-items: center; width: 240px; height: 240px; background: #0a122a; border: 1px dashed #2a3357; border-radius: 16px; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #2a3357; background: #0b1330; color: var(--text); outline: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+    .input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 4px var(--ring), inset 0 1px 0 rgba(255,255,255,.05); }
+    .small { font-size: 13px; color: var(--muted); }
+    footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 680px){
+      header.hero { grid-template-columns: 1fr; text-align: center; }
+      .row { justify-content: center; }
+      .qr-wrap { grid-template-columns: 1fr; justify-items: center; }
+    }
+  </style>
+  <!-- QR generator library (lightweight, 5KB gzipped). Uses CDN for simplicity. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <img class="avatar" src=" nandan.jpg.jpg" alt="My portrait" />
+      <div>
+        <div class="chip">👋 Hey, I'm</div>
+        <h1>nandan gowda R</h1>
+        <p class="subtitle"> Web Developer • Bengaluru, India</p>
+        <div class="row">
+          <a class="btn" href="mailto:you@example.com">✉️ Contact</a>
+          <a class="btn" href="#projects">💼 Projects</a>
+          <a class="btn" href="#qr">🔗 Get my QR</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card" style="grid-column: span 7;">
+        <h2>About</h2>
+        <p>
+          I'm a <strong>your role</strong> focused on <em>your specialties</em>. I enjoy building clean, accessible
+          experiences and solving real problems. When I'm not working, you'll find me learning, writing, or exploring new tools.
+        </p>
+        <ul class="list">
+          <li>✅ HTML, CSS, JavaScript</li>
+          <li>✅ Python & Data Analysis</li>
+          <li>✅ Problem Solving</li>
+        </ul>
+      </article>
+      <aside class="card" style="grid-column: span 5;">
+        <h2>Links</h2>
+        <div class="row">
+          <a class="btn" href= https://github.com/nandangowda07-mark>GitHub</a>
+          <a class="btn" href= "https://www.linkedin.com/in/nandan gowda">LinkedIn</a>
+          <a class="btn" href="https://x.com/yourname" target="_blank" rel="noreferrer">X/Twitter</a>
+          <a class="btn" href="https://instagram.com/_nandan_gowda_07">Instagram</a>
+        </div>
+        <p class="small">Replace the links with your profiles.</p>
+      </aside>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Featured projects</h2>
+      <div class="project-grid">
+        <div class="project">
+          <h3>Project One</h3>
+          <p class="muted">Short description about what it is, your role, and the impact.</p>
+          <a href="#" target="_blank" rel="noreferrer">View</a>
+        </div>
+        <div class="project">
+          <h3>Project Two</h3>
+          <p class="muted">Short description with tech used and what you learned.</p>
+          <a href="#" target="_blank" rel="noreferrer">View</a>
+        </div>
+        <div class="project">
+          <h3>Project Three</h3>
+          <p class="muted">Short description — keep it concise and scannable.</p>
+          <a href="#" target="_blank" rel="noreferrer">View</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="qr" class="card">
+      <h2>Shareable QR</h2>
+      <div class="qr-wrap">
+        <div class="qr-box" id="qrcode" aria-label="QR code to your website"></div>
+        <div>
+          <label for="siteUrl"><strong>Website URL</strong></label>
+          <input class="input" id="siteUrl" type="url" placeholder="https://yourname.github.io" value="https://yourname.github.io" />
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn" id="generate">Generate / Update QR</button>
+            <button class="btn" id="download">Download PNG</button>
+            <a class="btn" id="openLink" href="https://yourname.github.io" target="_blank" rel="noreferrer">Open Link</a>
+          </div>
+          <p class="small">Tip: After you deploy your site, paste the final URL here and click <em>Generate</em>, then <em>Download</em> to print it on cards or posters.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Your Name. Built with vanilla HTML/CSS/JS.
+    </footer>
+  </div>
+
+  <script>
+    // Helper: render current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // QR Code logic
+    let qrcodeInstance;
+    function generateQR(url){
+      const target = document.getElementById('qrcode');
+      target.innerHTML = '';
+      qrcodeInstance = new QRCode(target, {
+        text: url,
+        width: 240,
+        height: 240,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+      // update open link
+      const link = document.getElementById('openLink');
+      link.href = url;
+    }
+
+    // Default QR to whatever is in the input
+    window.addEventListener('load', () => {
+      const input = document.getElementById('siteUrl');
+      generateQR(input.value);
+
+      document.getElementById('generate').addEventListener('click', () => {
+        try {
+          const url = new URL(input.value).toString();
+          generateQR(url);
+        } catch(e){
+          alert('Please enter a valid URL that starts with http:// or https://');
+        }
+      });
+
+      document.getElementById('download').addEventListener('click', () => {
+        const canvas = document.querySelector('#qrcode canvas');
+        if(!canvas){
+          alert('Generate the QR first.');
+          return;
+        }
+        const link = document.createElement('a');
+        link.download = 'my-profile-qr.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    });
+  </script>
+</body>
+</html>
